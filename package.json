@@ -14,7 +14,9 @@
   },
   "scripts": {
     "build": "tsc",
-    "prepare": "npm run build"
+    "prepare": "npm run build",
+    "test": "npm run build && npm run test:ai-sdk && tsc -p test",
+    "test:ai-sdk": "node dist/index.js test/output/ai-sdk test/openapi.json -c test/client.config.ts"
   },
   "homepage": "https://github.com/nihaocami/ai-tool-maker",
   "repository": {
