@@ -1,16 +1,20 @@
 {
   "name": "aitm",
-  "version": "1.0.14",
-  "description": "Generate Vercel AI SDK tools from a OpenAPI specs.",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "Generate Vercel AI SDK tools from OpenAPI specs.",
+  "type": "module",
   "bin": {
     "aitm": "./dist/index.js"
   },
-  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "build": "tsc",
-    "prepare": "npm run build",
-    "test": "npm run build && node dist/index.js test/api-client ./test/openapi.json -c ./src/aitm.config.ts"
+    "prepare": "npm run build"
   },
   "homepage": "https://github.com/nihaocami/ai-tool-maker",
   "repository": {
@@ -41,16 +45,14 @@
   "author": "nihaocami",
   "license": "ISC",
   "dependencies": {
-    "@hey-api/client-axios": "0.6.1",
-    "@hey-api/openapi-ts": "0.64.3",
-    "ai": "4.1.35",
-    "commander": "13.1.0",
-    "ts-to-zod": "3.15.0",
-    "zod": "3.24.1",
-    "typescript": "5.7.3"
+    "@hey-api/openapi-ts": "0.99.0",
+    "commander": "15.1.0",
+    "typescript": "6.0.3"
   },
+  "private": false,
   "devDependencies": {
-    "@types/node": "22.13.1"
-  },
-  "private": false
+    "@types/node": "24.19.5",
+    "ai": "7.1.14",
+    "zod": "4.6.7"
+  }
 }
