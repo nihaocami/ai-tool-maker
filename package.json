@@ -4,7 +4,7 @@
   "description": "Generate Vercel AI SDK and Mastra tools from OpenAPI specs.",
   "type": "module",
   "bin": {
-    "aitm": "./dist/index.js"
+    "aitm": "dist/index.js"
   },
   "files": [
     "dist"
@@ -21,8 +21,8 @@
   },
   "homepage": "https://github.com/nihaocami/ai-tool-maker",
   "repository": {
-    "url": "https://github.com/nihaocami/ai-tool-maker",
-    "type": "git+https://github.com/nihaocami/ai-tool-maker.git"
+    "url": "git+https://github.com/nihaocami/ai-tool-maker.git",
+    "type": "git"
   },
   "keywords": [
     "ai sdk",
