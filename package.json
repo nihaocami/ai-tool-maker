@@ -1,7 +1,7 @@
 {
   "name": "aitm",
   "version": "2.0.0",
-  "description": "Generate Vercel AI SDK tools from OpenAPI specs.",
+  "description": "Generate Vercel AI SDK and Mastra tools from OpenAPI specs.",
   "type": "module",
   "bin": {
     "aitm": "./dist/index.js"
@@ -15,8 +15,9 @@
   "scripts": {
     "build": "tsc",
     "prepare": "npm run build",
-    "test": "npm run build && npm run test:ai-sdk && tsc -p test",
-    "test:ai-sdk": "node dist/index.js test/output/ai-sdk test/openapi.json -c test/client.config.ts"
+    "test": "npm run build && npm run test:ai-sdk && npm run test:mastra && tsc -p test",
+    "test:ai-sdk": "node dist/index.js test/output/ai-sdk test/openapi.json -c test/client.config.ts",
+    "test:mastra": "node dist/index.js test/output/mastra test/openapi.json -f mastra"
   },
   "homepage": "https://github.com/nihaocami/ai-tool-maker",
   "repository": {
@@ -26,6 +27,8 @@
   "keywords": [
     "ai sdk",
     "vercel",
+    "mastra",
+    "agents",
     "nodejs",
     "nextjs",
     "llm",
@@ -53,6 +56,7 @@
   },
   "private": false,
   "devDependencies": {
+    "@mastra/core": "1.91.0",
     "@types/node": "24.19.5",
     "ai": "7.1.14",
     "zod": "4.6.7"

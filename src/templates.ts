@@ -1,6 +1,6 @@
 import type { Operation } from "./operations.js";
 
-export const frameworks = ["ai-sdk"] as const;
+export const frameworks = ["ai-sdk", "mastra"] as const;
 
 export type Framework = (typeof frameworks)[number];
 
@@ -9,7 +9,9 @@ export function toolFile(
   framework: Framework,
   extension: string,
 ) {
-  return aiSdkTool(operation, extension);
+  return framework === "mastra"
+    ? mastraTool(operation, extension)
+    : aiSdkTool(operation, extension);
 }
 
 export function indexFile(operations: Operation[], extension: string) {
@@ -26,6 +28,19 @@ function aiSdkTool(operation: Operation, extension: string) {
 ${imports(operation, extension)}
 
 export default tool({
+  description: ${JSON.stringify(operation.description)},
+  inputSchema: ${inputSchema(operation)},
+  execute: ${execute(operation)},
+});
+`;
+}
+
+function mastraTool(operation: Operation, extension: string) {
+  return `import { createTool } from "@mastra/core/tools";
+${imports(operation, extension)}
+
+export default createTool({
+  id: ${JSON.stringify(operation.name)},
   description: ${JSON.stringify(operation.description)},
   inputSchema: ${inputSchema(operation)},
   execute: ${execute(operation)},
