@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   publish:
@@ -12,43 +13,36 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 2 # Fetch the previous commit as well
-
-      - name: Get previous version
-        id: prev_version
-        run: |
-          PREV_VERSION=$(git show HEAD~1:package.json | jq -r .version)
-          echo "previous_version=$PREV_VERSION" >> $GITHUB_ENV
-
-      - name: Get current version
-        id: curr_version
-        run: |
-          CURR_VERSION=$(jq -r .version package.json)
-          echo "current_version=$CURR_VERSION" >> $GITHUB_ENV
-
-      - name: Check if version changed
-        id: version_check
-        run: |
-          if [ "$previous_version" != "$current_version" ]; then
-            echo "version_changed=true" >> $GITHUB_ENV
-          else
-            echo "version_changed=false" >> $GITHUB_ENV
-          fi
 
       - name: Set up Node.js
-        if: env.version_changed == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
           registry-url: "https://registry.npmjs.org/"
 
+      - name: Check if version is already published
+        id: version_check
+        run: |
+          NAME=$(jq -r .name package.json)
+          VERSION=$(jq -r .version package.json)
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "$NAME@$VERSION is already on npm, skipping publish"
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "$NAME@$VERSION is not on npm yet, publishing"
+            echo "should_publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Install dependencies
-        if: env.version_changed == 'true'
+        if: steps.version_check.outputs.should_publish == 'true'
         run: npm ci
 
+      - name: Test
+        if: steps.version_check.outputs.should_publish == 'true'
+        run: npm test
+
       - name: Publish to npm
-        if: env.version_changed == 'true'
+        if: steps.version_check.outputs.should_publish == 'true'
         run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
